@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description"
+        content="Play free online browser games like racing, cricket, action and more with no download required.">
+    <meta name="keywords" content="free online games, racing games, cricket games, html5 games, browser games">
+    <link rel="manifest" href="manifest.json">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Zone – Play Free Online Games</title>
+
+    <!-- Preconnect to Google Fonts for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🎮 Gaming Zone</div>
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="admin.html" id="adminLink" style="display: none;">Admin</a>
+            <a href="login.html" id="loginLink">Login</a>
+            <a href="register.html" id="registerLink">Register</a>
+            <a href="dashboard.html" id="dashboardLink" style="display: none;">Dashboard</a>
+            <a href="#" id="logoutLink" style="display: none;" onclick="logout(event)">Logout</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Play Free Online Games</h1>
+        <p>No downloads. No signup. Just fun gaming!</p>
+    </section>
+
+    <section class="search-area">
+        <input type="text" id="search" placeholder="🔍 Search games...">
+    </section>
+
+    <h2 class="section-title">🔥 Trending Games</h2>
+    <section class="game-grid" id="trending"></section>
+
+    <h2 class="section-title">🎯 All Games</h2>
+    <section class="game-grid" id="game-grid"></section>
+
+    <div id="loading" class="loading">Loading games...</div>
+
+    <script>
+        // Check authentication state and update navigation
+        function updateNavigation() {
+            const token = localStorage.getItem('token');
+            const userStr = localStorage.getItem('user');
+            const loginLink = document.getElementById('loginLink');
+            const registerLink = document.getElementById('registerLink');
+            const dashboardLink = document.getElementById('dashboardLink');
+            const logoutLink = document.getElementById('logoutLink');
+            const adminLink = document.getElementById('adminLink');
+
+            if (token) {
+                // User is logged in
+                if (loginLink) loginLink.style.display = 'none';
+                if (registerLink) registerLink.style.display = 'none';
+                if (dashboardLink) dashboardLink.style.display = 'inline';
+                if (logoutLink) logoutLink.style.display = 'inline';
+
+                // Check if user is admin
+                try {
+                    const user = JSON.parse(userStr);
+                    if (adminLink && user.isAdmin) {
+                        adminLink.style.display = 'inline';
+                    }
+                } catch (e) {
+                    console.error('Error parsing user data:', e);
+                }
+            } else {
+                // User is not logged in
+                if (loginLink) loginLink.style.display = 'inline';
+                if (registerLink) registerLink.style.display = 'inline';
+                if (dashboardLink) dashboardLink.style.display = 'none';
+                if (logoutLink) logoutLink.style.display = 'none';
+                if (adminLink) adminLink.style.display = 'none';
+            }
+        }
+
+        function logout(event) {
+            event.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                fetch('/api/auth/logout', { method: 'POST' })
+                    .then(() => {
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('user');
+                        updateNavigation();
+                        alert('Logged out successfully!');
+                    });
+            }
+        }
+
+        // Update navigation on page load
+        updateNavigation();
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

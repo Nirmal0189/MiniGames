@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="title"></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .game-container {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 50px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button:hover {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .fullscreen-btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .fullscreen-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .game-frame-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            background: #000;
+        }
+
+        #gameframe {
+            width: 100%;
+            height: 700px;
+            border: none;
+            display: block;
+        }
+
+        .game-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @media (max-width: 768px) {
+            #gameframe {
+                height: 500px;
+            }
+
+            .game-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 id="gamename"></h1>
+        <a href="index.html" class="back-button">⬅ Back to Games</a>
+    </header>
+
+    <div class="game-container">
+        <div class="game-header">
+            <button class="fullscreen-btn" onclick="toggleFullscreen()">🖥️ Fullscreen</button>
+        </div>
+
+        <div class="ads">📢 Advertisement Space</div>
+
+        <div class="game-frame-wrapper">
+            <div class="game-loading" id="gameLoading">Loading game...</div>
+            <iframe id="gameframe"></iframe>
+        </div>
+
+        <div class="ads">📢 Advertisement Space</div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const gameTitle = params.get("title");
+        const gameUrl = params.get("url");
+
+        document.getElementById("gamename").innerText = gameTitle;
+        document.title = gameTitle + " | Gaming Zone";
+
+        const iframe = document.getElementById("gameframe");
+        iframe.src = gameUrl;
+
+        // Hide loading message when iframe loads
+        iframe.addEventListener('load', function () {
+            document.getElementById('gameLoading').style.display = 'none';
+        });
+
+        // Fullscreen functionality
+        function toggleFullscreen() {
+            const wrapper = document.querySelector('.game-frame-wrapper');
+            if (!document.fullscreenElement) {
+                wrapper.requestFullscreen().catch(err => {
+                    console.log('Fullscreen error:', err);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Keyboard shortcut for fullscreen (F key)
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

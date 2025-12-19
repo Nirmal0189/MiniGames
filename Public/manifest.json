@@ -1,0 +1,9 @@
+{
+    "name": "Gaming Zone",
+    "short_name": "Games",
+    "theme_color": "#000000",
+    "background_color": "#000000",
+    "display": "standalone",
+    "start_url": "/index.html",
+    "icons": []
+}

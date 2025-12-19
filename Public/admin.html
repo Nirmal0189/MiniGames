@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Gaming Zone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary-gradient);
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        .admin-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-input,
+        .form-select {
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--card-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+        }
+
+        .form-select {
+            cursor: pointer;
+        }
+
+        .form-select option {
+            background: #1a1a1f;
+            color: white;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--neon-purple);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(239, 68, 68, 0.5);
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(239, 68, 68, 0.5);
+        }
+
+        .search-box {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--card-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+        }
+
+        .games-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .games-table th {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--card-border);
+        }
+
+        .games-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .games-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .game-url {
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        .game-url:hover {
+            text-decoration: underline;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: var(--primary-gradient);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            padding: 1.2rem 2rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            animation: slideIn 0.3s ease-out;
+            max-width: 400px;
+        }
+
+        .toast.success {
+            border-left: 4px solid #10b981;
+        }
+
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .games-table {
+                font-size: 0.9rem;
+            }
+
+            .games-table th,
+            .games-table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🎮 Gaming Zone Admin</div>
+        <nav>
+            <a href="index.html">🏠 Home</a>
+            <a href="admin.html">⚙️ Admin</a>
+        </nav>
+    </header>
+
+    <div class="admin-container">
+        <!-- Dashboard Stats -->
+        <div class="dashboard" id="dashboard">
+            <div class="stat-card">
+                <div class="stat-card-content">
+                    <div class="stat-icon">🎮</div>
+                    <div class="stat-value" id="totalGames">0</div>
+                    <div class="stat-label">Total Games</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-content">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="totalCategories">0</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-content">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="recentCount">0</div>
+                    <div class="stat-label">Recent Additions</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add/Edit Game Form -->
+        <div class="admin-section">
+            <h2 class="section-header">
+                <span id="formModeIcon">➕</span>
+                <span id="formModeText">Add New Game</span>
+            </h2>
+
+            <form id="gameForm" onsubmit="handleSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Game Title *</label>
+                        <input type="text" id="gameTitle" class="form-input" placeholder="Enter game title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Category *</label>
+                        <select id="gameCategory" class="form-select" required>
+                            <option value="">Select category</option>
+                            <option value="Racing">🏎️ Racing</option>
+                            <option value="Sports">⚽ Sports</option>
+                            <option value="Puzzle">🧩 Puzzle</option>
+                            <option value="Arcade">🕹️ Arcade</option>
+                            <option value="Adventure">🗺️ Adventure</option>
+                            <option value="Running">🏃 Running</option>
+                            <option value="Board">🎲 Board</option>
+                            <option value="Fighting">🥊 Fighting</option>
+                            <option value="Shooting">🎯 Shooting</option>
+                            <option value="Multiplayer">👥 Multiplayer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label">Game URL *</label>
+                        <input type="url" id="gameUrl" class="form-input" placeholder="https://example.com/game"
+                            required>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span id="submitIcon">➕</span>
+                        <span id="submitText">Add Game</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                        ❌ Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Games Management -->
+        <div class="admin-section">
+            <h2 class="section-header">📋 Manage Games</h2>
+
+            <div class="search-box">
+                <input type="text" id="searchGames" class="search-input"
+                    placeholder="🔍 Search games by title or category...">
+            </div>
+
+            <div id="gamesTableContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is admin
+        function checkAdminAccess() {
+            const token = localStorage.getItem('token');
+            const userStr = localStorage.getItem('user');
+
+            if (!token || !userStr) {
+                alert('You must be logged in as an admin to access this page.');
+                window.location.href = 'login.html';
+                return false;
+            }
+
+            try {
+                const user = JSON.parse(userStr);
+                if (!user.isAdmin) {
+                    alert('Access denied. Admin privileges required.');
+                    window.location.href = 'index.html';
+                    return false;
+                }
+                return true;
+            } catch (e) {
+                console.error('Error parsing user data:', e);
+                window.location.href = 'login.html';
+                return false;
+            }
+        }
+
+        // Check admin access on page load
+        if (!checkAdminAccess()) {
+            // Stop script execution if not admin
+            throw new Error('Access denied');
+        }
+
+        let games = [];
+        let editingIndex = -1;
+
+        // Load initial data
+        async function loadData() {
+            await Promise.all([loadStats(), loadGames()]);
+        }
+
+        // Load statistics
+        async function loadStats() {
+            try {
+                const res = await fetch('/stats');
+                const stats = await res.json();
+
+                document.getElementById('totalGames').textContent = stats.totalGames;
+                document.getElementById('totalCategories').textContent = Object.keys(stats.categories).length;
+                document.getElementById('recentCount').textContent = stats.recentGames.length;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Load games
+        async function loadGames() {
+            try {
+                const res = await fetch('/games');
+                games = await res.json();
+                renderGamesTable();
+            } catch (error) {
+                console.error('Error loading games:', error);
+                showToast('Failed to load games', 'error');
+            }
+        }
+
+        // Render games table
+        function renderGamesTable(filteredGames = null) {
+            const gamesToRender = filteredGames || games;
+            const container = document.getElementById('gamesTableContainer');
+
+            if (gamesToRender.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🎮</div>
+                        <h3>No games found</h3>
+                        <p>Add your first game using the form above</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let tableHTML = `
+                <table class="games-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>URL</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            gamesToRender.forEach((game, index) => {
+                const actualIndex = filteredGames ? games.indexOf(game) : index;
+                tableHTML += `
+                    <tr>
+                        <td>${actualIndex + 1}</td>
+                        <td><strong>${game.title}</strong></td>
+                        <td><span class="category-badge">${game.category || 'Uncategorized'}</span></td>
+                        <td><a href="${game.url}" target="_blank" class="game-url">${game.url.substring(0, 50)}...</a></td>
+                        <td>
+                            <button class="btn btn-edit" onclick="editGame(${actualIndex})">✏️ Edit</button>
+                            <button class="btn btn-delete" onclick="confirmDelete(${actualIndex})">🗑️ Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+
+            container.innerHTML = tableHTML;
+        }
+
+        // Search games
+        document.getElementById('searchGames').addEventListener('input', function (e) {
+            const term = e.target.value.toLowerCase().trim();
+
+            if (!term) {
+                renderGamesTable();
+                return;
+            }
+
+            const filtered = games.filter(game =>
+                game.title.toLowerCase().includes(term) ||
+                (game.category && game.category.toLowerCase().includes(term))
+            );
+
+            renderGamesTable(filtered);
+        });
+
+        // Handle form submission
+        async function handleSubmit(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('gameTitle').value.trim();
+            const url = document.getElementById('gameUrl').value.trim();
+            const category = document.getElementById('gameCategory').value;
+
+            const gameData = { title, url, category };
+
+            try {
+                let res;
+                if (editingIndex >= 0) {
+                    // Edit mode
+                    res = await fetch(`/edit/${editingIndex}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(gameData)
+                    });
+                } else {
+                    // Add mode
+                    res = await fetch('/add', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(gameData)
+                    });
+                }
+
+                const result = await res.json();
+
+                if (result.success) {
+                    showToast(result.message, 'success');
+                    resetForm();
+                    await loadData();
+                } else {
+                    showToast(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('An error occurred. Please try again.', 'error');
+            }
+        }
+
+        // Edit game
+        function editGame(index) {
+            editingIndex = index;
+            const game = games[index];
+
+            document.getElementById('gameTitle').value = game.title;
+            document.getElementById('gameUrl').value = game.url;
+            document.getElementById('gameCategory').value = game.category || '';
+
+            // Update form UI
+            document.getElementById('formModeIcon').textContent = '✏️';
+            document.getElementById('formModeText').textContent = 'Edit Game';
+            document.getElementById('submitIcon').textContent = '💾';
+            document.getElementById('submitText').textContent = 'Update Game';
+            document.getElementById('submitBtn').className = 'btn btn-edit';
+
+            // Scroll to form
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Confirm delete
+        function confirmDelete(index) {
+            const game = games[index];
+            showModal(
+                'Delete Game',
+                `Are you sure you want to delete "${game.title}"? This action cannot be undone.`,
+                () => deleteGame(index)
+            );
+        }
+
+        // Delete game
+        async function deleteGame(index) {
+            try {
+                const res = await fetch(`/delete/${index}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await res.json();
+
+                if (result.success) {
+                    showToast(result.message, 'success');
+                    await loadData();
+                } else {
+                    showToast(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('Failed to delete game', 'error');
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            editingIndex = -1;
+            document.getElementById('gameForm').reset();
+
+            // Reset form UI
+            document.getElementById('formModeIcon').textContent = '➕';
+            document.getElementById('formModeText').textContent = 'Add New Game';
+            document.getElementById('submitIcon').textContent = '➕';
+            document.getElementById('submitText').textContent = 'Add Game';
+            document.getElementById('submitBtn').className = 'btn btn-primary';
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Show modal
+        function showModal(title, message, onConfirm) {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">${title}</div>
+                    <div class="modal-body">${message}</div>
+                    <div class="modal-actions">
+                        <button class="btn btn-secondary" onclick="this.closest('.modal').remove()">Cancel</button>
+                        <button class="btn btn-danger" onclick="this.closest('.modal').remove(); (${onConfirm})()">Confirm</button>
+                    </div>
+                </div>
+            `;
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.remove();
+            });
+
+            document.body.appendChild(modal);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                resetForm();
+                document.querySelectorAll('.modal').forEach(m => m.remove());
+            }
+        });
+
+        // Add slideOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideOut {
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        loadData();
+    </script>
+
+</body>
+
+</html>

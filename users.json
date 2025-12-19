@@ -1,0 +1,36 @@
+[
+    {
+        "id": "1766144733117",
+        "username": "Nirmal07",
+        "email": "17nirmaldhorajiya@gmail.com",
+        "fullName": "Nirmal Dhorajiya",
+        "password": "$2b$10$HjeCOJ5bkhUbWstrdusaOupb0r0fvu3i3Q1HkDb4eSdRIc0ESgFga",
+        "createdAt": "2025-12-19T11:45:33.117Z",
+        "gamesPlayed": 0,
+        "favoriteGames": [],
+        "achievements": [],
+        "stats": {
+            "totalPlayTime": 0,
+            "gamesCompleted": 0,
+            "highScores": {}
+        },
+        "lastLogin": "2025-12-19T13:31:41.178Z"
+    },
+    {
+        "id": "admin",
+        "username": "Admin",
+        "email": "admin1890@gmail.com",
+        "fullName": "Administrator",
+        "password": "$2b$10$TWgTaXcuFIUgaQIwfzvigljYXLvY9qHq",
+        "createdAt": "2025-12-19T11:30:00.000Z",
+        "isAdmin": true,
+        "gamesPlayed": 0,
+        "favoriteGames": [],
+        "achievements": [],
+        "stats": {
+            "totalPlayTime": 0,
+            "gamesCompleted": 0,
+            "highScores": {}
+        }
+    }
+]

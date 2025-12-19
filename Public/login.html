@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Gaming Zone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* Animated Background */
+        .gaming-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a1f 0%, #1a0a2e 50%, #16213e 100%);
+            overflow: hidden;
+        }
+
+        .gaming-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-50px, -50px);
+            }
+        }
+
+        /* Animated Grid */
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(102, 126, 234, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(102, 126, 234, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            perspective: 1000px;
+            transform: rotateX(60deg) scale(2);
+            transform-origin: center bottom;
+        }
+
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(102, 126, 234, 0.8);
+            border-radius: 50%;
+            animation: particleFloat 15s linear infinite;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.8);
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Gaming Character */
+        .character-container {
+            position: fixed;
+            right: -10%;
+            bottom: 0;
+            width: 50%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .character {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 90%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:rgb(102,126,234);stop-opacity:0.8" /><stop offset="100%" style="stop-color:rgb(168,85,247);stop-opacity:0.8" /></linearGradient></defs><path d="M200 50 L220 100 L250 150 L240 250 L230 350 L220 450 L210 550 L190 550 L180 450 L170 350 L160 250 L150 150 L180 100 Z" fill="url(%23grad1)" opacity="0.6"/><circle cx="200" cy="40" r="25" fill="url(%23grad1)" opacity="0.8"/><path d="M250 150 L300 200 L280 300 L240 250 Z" fill="url(%23grad1)" opacity="0.7"/><path d="M150 150 L100 200 L120 300 L160 250 Z" fill="url(%23grad1)" opacity="0.7"/></svg>') center bottom no-repeat;
+            background-size: contain;
+            filter: drop-shadow(0 0 30px rgba(102, 126, 234, 0.6));
+            animation: characterFloat 4s ease-in-out infinite, characterGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes characterFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes characterGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 30px rgba(102, 126, 234, 0.6));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 50px rgba(168, 85, 247, 0.8));
+            }
+        }
+
+        /* 3D Sports Car Animation */
+        .soldier-wrapper {
+            position: relative;
+            width: 100%;
+            height: 80%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding-right: 5%;
+        }
+
+        .pubg-soldier {
+            position: absolute;
+            bottom: 5%;
+            right: -5%;
+            width: 800px;
+            height: 500px;
+            background-image: url('sports-car.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 0 60px rgba(102, 126, 234, 1)) drop-shadow(0 20px 50px rgba(0, 0, 0, 0.7));
+            animation: carFloat 4s ease-in-out infinite, carGlow 2s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes carFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateZ(-2deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotateZ(-1deg);
+            }
+        }
+
+        @keyframes carGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 40px rgba(102, 126, 234, 0.8)) drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 60px rgba(168, 85, 247, 1)) drop-shadow(0 0 30px rgba(236, 72, 153, 0.8)) drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+            }
+        }
+
+
+        /* Jet Plane Animation */
+        .jet-plane-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+            display: none;
+        }
+
+        .jet-plane-container.active {
+            display: block;
+        }
+
+        .jet-plane {
+            position: absolute;
+            left: -300px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 250px;
+            height: 150px;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150"><defs><linearGradient id="jetGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:rgb(102,126,234);stop-opacity:1" /><stop offset="50%" style="stop-color:rgb(168,85,247);stop-opacity:1" /><stop offset="100%" style="stop-color:rgb(236,72,153);stop-opacity:1" /></linearGradient><radialGradient id="engineGlow"><stop offset="0%" style="stop-color:rgb(255,200,100);stop-opacity:1" /><stop offset="100%" style="stop-color:rgb(255,100,50);stop-opacity:0" /></radialGradient></defs><ellipse cx="50" cy="75" rx="80" ry="15" fill="rgba(102,126,234,0.3)" opacity="0.5"/><path d="M 20 75 L 80 60 L 200 65 L 280 75 L 200 85 L 80 90 Z" fill="url(%23jetGrad)" stroke="rgb(168,85,247)" stroke-width="2"/><path d="M 80 60 L 100 30 L 120 65 Z" fill="url(%23jetGrad)" stroke="rgb(168,85,247)" stroke-width="1.5"/><path d="M 80 90 L 100 120 L 120 85 Z" fill="url(%23jetGrad)" stroke="rgb(168,85,247)" stroke-width="1.5"/><path d="M 150 65 L 180 50 L 190 75 L 180 100 L 150 85 Z" fill="url(%23jetGrad)" stroke="rgb(168,85,247)" stroke-width="1.5"/><rect x="200" y="70" width="30" height="10" rx="2" fill="rgba(236,72,153,0.5)" stroke="rgb(236,72,153)" stroke-width="1"/><circle cx="270" cy="75" r="8" fill="rgb(255,255,255)" opacity="0.3"/><ellipse cx="10" cy="75" rx="15" ry="8" fill="url(%23engineGlow)" opacity="0.9"/><ellipse cx="5" cy="75" rx="20" ry="10" fill="url(%23engineGlow)" opacity="0.6"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            filter: drop-shadow(0 0 40px rgba(102, 126, 234, 1)) drop-shadow(0 10px 30px rgba(0, 0, 0, 0.8));
+            animation: jetFly 3s ease-in-out forwards;
+        }
+
+        @keyframes jetFly {
+            0% {
+                left: -300px;
+                top: 50%;
+                transform: translateY(-50%) scale(1);
+            }
+
+            30% {
+                left: 40%;
+                top: 45%;
+                transform: translateY(-50%) scale(1.2) rotateZ(-5deg);
+            }
+
+            60% {
+                left: 50%;
+                top: 40%;
+                transform: translateY(-50%) scale(1.3) rotateZ(0deg);
+            }
+
+            100% {
+                left: 120%;
+                top: 30%;
+                transform: translateY(-50%) scale(0.8) rotateZ(5deg);
+            }
+        }
+
+        .jet-trail {
+            position: absolute;
+            left: -300px;
+            top: 50%;
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.8), rgba(168, 85, 247, 0.6), transparent);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+            animation: trailFollow 3s ease-in-out forwards;
+            transform-origin: left center;
+        }
+
+        @keyframes trailFollow {
+            0% {
+                left: -300px;
+                top: 50%;
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            30% {
+                left: 40%;
+                top: 45%;
+            }
+
+            60% {
+                left: 50%;
+                top: 40%;
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                left: 120%;
+                top: 30%;
+                opacity: 0;
+            }
+        }
+
+        .destination-text {
+            position: absolute;
+            left: 50%;
+            top: 30%;
+            transform: translate(-50%, -50%);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #00ff41;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            opacity: 0;
+            animation: destinationAppear 3s ease-in-out forwards;
+            text-shadow:
+                0 0 10px rgba(0, 255, 65, 0.8),
+                0 0 20px rgba(0, 255, 65, 0.6),
+                0 0 30px rgba(0, 255, 65, 0.4),
+                0 0 40px rgba(0, 255, 65, 0.3);
+            filter: drop-shadow(0 0 30px rgba(0, 255, 65, 1));
+        }
+
+        @keyframes destinationAppear {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+
+            30% {
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+
+            70% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.5);
+            }
+        }
+
+        .destination-subtitle {
+            position: absolute;
+            left: 50%;
+            top: 40%;
+            transform: translate(-50%, -50%);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 3px;
+            opacity: 0;
+            animation: subtitleAppear 3s ease-in-out forwards;
+        }
+
+        @keyframes subtitleAppear {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translateY(20px);
+            }
+
+            40% {
+                opacity: 0;
+            }
+
+            60% {
+                opacity: 1;
+                transform: translate(-50%, -50%) translateY(0);
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translateY(-20px);
+            }
+        }
+
+        /* Hide success text during crash animation */
+        .jet-plane-container.crash .destination-text,
+        .jet-plane-container.crash .destination-subtitle {
+            display: none;
+        }
+
+        /* Hide error text during success animation */
+        .jet-plane-container:not(.crash) .error-text,
+        .jet-plane-container:not(.crash) .explosion {
+            display: none;
+        }
+
+        /* Crash Animation for Failed Login */
+        .jet-plane-container.crash .jet-plane {
+            animation: jetCrash 2s ease-in forwards;
+        }
+
+        @keyframes jetCrash {
+            0% {
+                left: -300px;
+                top: 50%;
+                transform: translateY(-50%) rotate(0deg) scale(1);
+            }
+
+            40% {
+                left: 50%;
+                top: 50%;
+                transform: translateY(-50%) rotate(-15deg) scale(1.1);
+            }
+
+            60% {
+                left: 50%;
+                top: 55%;
+                transform: translateY(-50%) rotate(-45deg) scale(1);
+            }
+
+            100% {
+                left: 50%;
+                top: 70%;
+                transform: translateY(-50%) rotate(-90deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        .jet-plane-container.crash .jet-trail {
+            animation: smokeTrail 2s ease-out forwards;
+        }
+
+        @keyframes smokeTrail {
+            0% {
+                left: -300px;
+                top: 50%;
+                opacity: 0;
+                background: linear-gradient(90deg, transparent, rgba(100, 100, 100, 0.6), rgba(80, 80, 80, 0.4), transparent);
+            }
+
+            40% {
+                left: 50%;
+                top: 50%;
+                opacity: 1;
+            }
+
+            100% {
+                left: 50%;
+                top: 70%;
+                opacity: 0;
+            }
+        }
+
+        .explosion {
+            position: absolute;
+            left: 50%;
+            top: 60%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            opacity: 0;
+            animation: explode 1s ease-out forwards;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+
+            20% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.5);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(2);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(3);
+            }
+        }
+
+        .explosion-particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #ff4444, #ff8800, transparent);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 68, 68, 0.8);
+        }
+
+        .explosion-particle:nth-child(1) {
+            animation: particle1 1s ease-out forwards;
+            animation-delay: 1.2s;
+        }
+
+        .explosion-particle:nth-child(2) {
+            animation: particle2 1s ease-out forwards;
+            animation-delay: 1.2s;
+        }
+
+        .explosion-particle:nth-child(3) {
+            animation: particle3 1s ease-out forwards;
+            animation-delay: 1.2s;
+        }
+
+        .explosion-particle:nth-child(4) {
+            animation: particle4 1s ease-out forwards;
+            animation-delay: 1.2s;
+        }
+
+        .explosion-particle:nth-child(5) {
+            animation: particle5 1s ease-out forwards;
+            animation-delay: 1.2s;
+        }
+
+        .explosion-particle:nth-child(6) {
+            animation: particle6 1s ease-out forwards;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes particle1 {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-80px, -80px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes particle2 {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(80px, -80px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes particle3 {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-80px, 80px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes particle4 {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(80px, 80px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes particle5 {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(0, -100px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes particle6 {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(0, 100px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .error-text {
+            position: absolute;
+            left: 50%;
+            top: 30%;
+            transform: translate(-50%, -50%);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ff0000;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            opacity: 0;
+            animation: errorAppear 2s ease-in-out forwards;
+            animation-delay: 1.5s;
+            text-shadow:
+                0 0 10px rgba(255, 0, 0, 0.8),
+                0 0 20px rgba(255, 0, 0, 0.6),
+                0 0 30px rgba(255, 0, 0, 0.4),
+                0 0 40px rgba(255, 0, 0, 0.3);
+            filter: drop-shadow(0 0 30px rgba(255, 0, 0, 1));
+        }
+
+        @keyframes errorAppear {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5) rotateZ(-10deg);
+            }
+
+            30% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2) rotateZ(5deg);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1) rotateZ(-2deg);
+            }
+
+            70% {
+                transform: translate(-50%, -50%) scale(1.1) rotateZ(2deg);
+            }
+
+            85% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8) rotateZ(0deg);
+            }
+        }
+
+        /* Login Container */
+        .login-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 0 5%;
+        }
+
+        .login-box {
+            background: rgba(10, 10, 31, 0.85);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(102, 126, 234, 0.2),
+                inset 0 0 50px rgba(102, 126, 234, 0.05);
+            animation: boxFloat 6s ease-in-out infinite;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        @keyframes boxFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateY(0deg);
+                box-shadow:
+                    0 20px 60px rgba(0, 0, 0, 0.5),
+                    0 0 100px rgba(102, 126, 234, 0.2);
+            }
+
+            50% {
+                transform: translateY(-10px) rotateY(2deg);
+                box-shadow:
+                    0 30px 80px rgba(0, 0, 0, 0.6),
+                    0 0 120px rgba(168, 85, 247, 0.3);
+            }
+        }
+
+        /* Header */
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #a855f7 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            animation: titleGlow 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+        }
+
+        @keyframes titleGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.8));
+                transform: scale(1);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 20px rgba(168, 85, 247, 1));
+                transform: scale(1.02);
+            }
+        }
+
+        .login-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            box-shadow:
+                0 0 20px rgba(102, 126, 234, 0.4),
+                inset 0 0 20px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Password Toggle */
+        .password-toggle {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-password:hover {
+            color: #667eea;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Gaming Button */
+        .btn-gaming {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow:
+                0 10px 30px rgba(102, 126, 234, 0.4),
+                inset 0 -3px 10px rgba(0, 0, 0, 0.3),
+                inset 0 2px 5px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-gaming::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-gaming:hover::before {
+            left: 100%;
+        }
+
+        .btn-gaming:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow:
+                0 15px 40px rgba(102, 126, 234, 0.6),
+                0 0 50px rgba(168, 85, 247, 0.4),
+                inset 0 -3px 10px rgba(0, 0, 0, 0.3),
+                inset 0 2px 5px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-gaming:active {
+            transform: translateY(-1px) scale(1);
+            box-shadow:
+                0 5px 20px rgba(102, 126, 234, 0.5),
+                inset 0 3px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-gaming:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            border: 2px solid;
+            animation: alertSlide 0.3s ease-out;
+        }
+
+        @keyframes alertSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, 0.1);
+            color: #86efac;
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+
+        /* Footer Links */
+        .login-footer {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .login-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 5px 10px;
+        }
+
+        .login-footer a:hover {
+            color: #a855f7;
+            transform: translateY(-2px);
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.8);
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 100;
+            background: rgba(10, 10, 31, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            padding: 12px 25px;
+            border-radius: 10px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .back-btn:hover {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+            transform: translateX(-5px);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .character-container {
+                opacity: 0.3;
+                right: -30%;
+            }
+
+            .login-container {
+                justify-content: center;
+            }
+
+            .login-box {
+                max-width: 90%;
+                padding: 40px 30px;
+            }
+
+            .login-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="gaming-bg">
+        <div class="grid-overlay"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- 3D Cyberpunk Road Scene Container -->
+    <div id="car3d-container"
+        style="position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;"></div>
+
+    <!-- Jet Plane Animation Container -->
+    <div class="jet-plane-container" id="jetPlaneContainer">
+        <div class="jet-trail"></div>
+        <div class="jet-plane"></div>
+        <div class="destination-text">Login Successful</div>
+        <div class="destination-subtitle">Dashboard</div>
+        <div class="explosion">
+            <div class="explosion-particle"></div>
+            <div class="explosion-particle"></div>
+            <div class="explosion-particle"></div>
+            <div class="explosion-particle"></div>
+            <div class="explosion-particle"></div>
+            <div class="explosion-particle"></div>
+        </div>
+        <div class="error-text">ERROR</div>
+    </div>
+
+    <!-- Gaming Character (Fallback) -->
+    <div class="character-container" style="display: none;">
+        <div class="soldier-wrapper">
+            <div class="pubg-soldier" style="display: none;">
+                <div class="weapon-flash"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Back Button -->
+    <a href="index.html" class="back-btn">← BACK</a>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🎮 LOGIN</h1>
+                <p>Enter the Gaming Zone</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">USERNAME / EMAIL</label>
+                    <input type="text" id="username" name="username" required autocomplete="username"
+                        placeholder="Enter your username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">PASSWORD</label>
+                    <div class="password-toggle">
+                        <input type="password" id="password" name="password" required autocomplete="current-password"
+                            placeholder="Enter your password">
+                        <button type="button" class="toggle-password" onclick="togglePassword()">👁️</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-gaming" id="loginBtn">
+                    <span>LOGIN</span>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <a href="register.html">Create Account</a>
+                <span style="color: rgba(255,255,255,0.3);">|</span>
+                <a href="forgot-password.html">Forgot Password?</a>
+            </div>
+
+            <div id="alertContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.querySelector('.toggle-password');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+
+        function showAlert(message, type = 'error') {
+            const alertContainer = document.getElementById('alertContainer');
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type}">
+                    ${message}
+                </div>
+            `;
+
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const loginBtn = document.getElementById('loginBtn');
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                showAlert('⚠️ Please fill in all fields');
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span>LOADING...</span>';
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    localStorage.setItem('token', data.token);
+
+                    showAlert('✅ Login successful! Entering the zone...', 'success');
+
+                    // Trigger jet plane animation
+                    const jetContainer = document.getElementById('jetPlaneContainer');
+                    if (jetContainer) {
+                        jetContainer.classList.add('active');
+                    }
+
+                    // Navigate to dashboard after animation completes
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 3000); // 3 seconds for animation to complete
+                } else {
+                    // Trigger crash animation on login failure
+                    const jetContainer = document.getElementById('jetPlaneContainer');
+                    if (jetContainer) {
+                        jetContainer.classList.add('active', 'crash');
+
+                        // Remove crash class after animation completes
+                        setTimeout(() => {
+                            jetContainer.classList.remove('active', 'crash');
+                        }, 3000);
+                    }
+
+                    // Show small error message at bottom of form
+                    const alertContainer = document.getElementById('alertContainer');
+                    alertContainer.innerHTML = `
+                        <div style="text-align: center; color: #ff4444; font-size: 0.85rem; margin-top: 10px; opacity: 0.9;">
+                            ${data.message || 'Invalid credentials. Please try again.'}
+                        </div>
+                    `;
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = '<span>LOGIN</span>';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+
+                // Trigger crash animation on error
+                const jetContainer = document.getElementById('jetPlaneContainer');
+                if (jetContainer) {
+                    jetContainer.classList.add('active', 'crash');
+
+                    setTimeout(() => {
+                        jetContainer.classList.remove('active', 'crash');
+                    }, 3000);
+                }
+
+                // Show small error message at bottom of form
+                const alertContainer = document.getElementById('alertContainer');
+                alertContainer.innerHTML = `
+                    <div style="text-align: center; color: #ff4444; font-size: 0.85rem; margin-top: 10px; opacity: 0.9;">
+                        Connection error. Please try again.
+                    </div>
+                `;
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<span>LOGIN</span>';
+            }
+        });
+
+        // Check if already logged in
+        if (localStorage.getItem('token')) {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+
+    <!-- 3D Car Model Script -->
+    <script type="module" src="car3d.js"></script>
+</body>
+
+</html>

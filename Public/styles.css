@@ -1,0 +1,725 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+/* CSS Variables for Design System */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --dark-bg: #0a0a0f;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: #b4b4b4;
+    --neon-purple: #a855f7;
+    --neon-blue: #3b82f6;
+    --neon-pink: #ec4899;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--dark-bg);
+    background-image:
+        radial-gradient(at 0% 0%, rgba(102, 126, 234, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(118, 75, 162, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Header Styles */
+header {
+    background: rgba(10, 10, 15, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--card-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: var(--transition);
+    position: relative;
+    padding: 0.5rem 1rem;
+}
+
+/* Regular navigation links */
+nav a:not(#loginLink):not(#registerLink):not(#dashboardLink):not(#logoutLink):not(#adminLink)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--primary-gradient);
+    transition: var(--transition);
+    transform: translateX(-50%);
+}
+
+nav a:not(#loginLink):not(#registerLink):not(#dashboardLink):not(#logoutLink):not(#adminLink):hover {
+    color: var(--text-primary);
+}
+
+nav a:not(#loginLink):not(#registerLink):not(#dashboardLink):not(#logoutLink):not(#adminLink):hover::after {
+    width: 80%;
+}
+
+/* 3D Animated Buttons for Login, Register, Dashboard, Logout, Admin */
+#loginLink,
+#registerLink,
+#dashboardLink,
+#logoutLink,
+#adminLink {
+    padding: 0.75rem 1.75rem;
+    border-radius: 12px;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Login Button - Purple Gradient */
+#loginLink {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow:
+        0 4px 15px rgba(102, 126, 234, 0.4),
+        0 8px 25px rgba(118, 75, 162, 0.3),
+        inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+        inset 0 2px 2px rgba(255, 255, 255, 0.3);
+}
+
+#loginLink::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+#loginLink:hover::before {
+    left: 100%;
+}
+
+#loginLink:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 8px 25px rgba(102, 126, 234, 0.6),
+        0 15px 45px rgba(118, 75, 162, 0.4),
+        inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+        inset 0 2px 2px rgba(255, 255, 255, 0.3);
+}
+
+#loginLink:active {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow:
+        0 4px 15px rgba(102, 126, 234, 0.5),
+        inset 0 3px 7px rgba(0, 0, 0, 0.3);
+}
+
+/* Register Button - Pink/Red Gradient */
+#registerLink {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    box-shadow:
+        0 4px 15px rgba(240, 147, 251, 0.4),
+        0 8px 25px rgba(245, 87, 108, 0.3),
+        inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+        inset 0 2px 2px rgba(255, 255, 255, 0.3);
+    animation: registerPulse 3s ease-in-out infinite;
+}
+
+@keyframes registerPulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 4px 15px rgba(240, 147, 251, 0.4),
+            0 8px 25px rgba(245, 87, 108, 0.3),
+            inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+            inset 0 2px 2px rgba(255, 255, 255, 0.3);
+    }
+
+    50% {
+        box-shadow:
+            0 6px 20px rgba(240, 147, 251, 0.6),
+            0 12px 35px rgba(245, 87, 108, 0.5),
+            inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+            inset 0 2px 2px rgba(255, 255, 255, 0.3);
+    }
+}
+
+#registerLink::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+#registerLink:hover::before {
+    left: 100%;
+}
+
+#registerLink:hover {
+    transform: translateY(-3px) scale(1.05) rotateX(5deg);
+    box-shadow:
+        0 8px 25px rgba(240, 147, 251, 0.6),
+        0 15px 45px rgba(245, 87, 108, 0.4),
+        inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+        inset 0 2px 2px rgba(255, 255, 255, 0.3);
+    animation: none;
+}
+
+#registerLink:active {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow:
+        0 4px 15px rgba(240, 147, 251, 0.5),
+        inset 0 3px 7px rgba(0, 0, 0, 0.3);
+}
+
+/* Dashboard Button - Cyan Gradient */
+#dashboardLink {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    box-shadow:
+        0 4px 15px rgba(79, 172, 254, 0.4),
+        0 8px 25px rgba(0, 242, 254, 0.3),
+        inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+        inset 0 2px 2px rgba(255, 255, 255, 0.3);
+}
+
+#dashboardLink::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+#dashboardLink:hover::before {
+    left: 100%;
+}
+
+#dashboardLink:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 8px 25px rgba(79, 172, 254, 0.6),
+        0 15px 45px rgba(0, 242, 254, 0.4),
+        inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+        inset 0 2px 2px rgba(255, 255, 255, 0.3);
+}
+
+#dashboardLink:active {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow:
+        0 4px 15px rgba(79, 172, 254, 0.5),
+        inset 0 3px 7px rgba(0, 0, 0, 0.3);
+}
+
+/* Logout Button - Red/Orange Gradient */
+#logoutLink {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    color: white;
+    box-shadow:
+        0 4px 15px rgba(255, 107, 107, 0.4),
+        0 8px 25px rgba(238, 90, 36, 0.3),
+        inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+        inset 0 2px 2px rgba(255, 255, 255, 0.3);
+}
+
+#logoutLink::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+#logoutLink:hover::before {
+    left: 100%;
+}
+
+#logoutLink:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 8px 25px rgba(255, 107, 107, 0.6),
+        0 15px 45px rgba(238, 90, 36, 0.4),
+        inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+        inset 0 2px 2px rgba(255, 255, 255, 0.3);
+}
+
+#logoutLink:active {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow:
+        0 4px 15px rgba(255, 107, 107, 0.5),
+        inset 0 3px 7px rgba(0, 0, 0, 0.3);
+}
+
+/* Admin Button - Gold Gradient */
+#adminLink {
+    background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    color: #333;
+    font-weight: 700;
+    box-shadow:
+        0 4px 15px rgba(247, 151, 30, 0.4),
+        0 8px 25px rgba(255, 210, 0, 0.3),
+        inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+        inset 0 2px 2px rgba(255, 255, 255, 0.5);
+}
+
+#adminLink::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+}
+
+#adminLink:hover::before {
+    left: 100%;
+}
+
+#adminLink:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+        0 8px 25px rgba(247, 151, 30, 0.6),
+        0 15px 45px rgba(255, 210, 0, 0.5),
+        inset 0 -3px 7px rgba(0, 0, 0, 0.2),
+        inset 0 2px 2px rgba(255, 255, 255, 0.5);
+}
+
+#adminLink:active {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow:
+        0 4px 15px rgba(247, 151, 30, 0.5),
+        inset 0 3px 7px rgba(0, 0, 0, 0.3);
+}
+
+/* Floating animation for auth buttons */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+#loginLink:not(:hover),
+#registerLink:not(:hover) {
+    animation: float 3s ease-in-out infinite;
+}
+
+#loginLink {
+    animation-delay: 0s;
+}
+
+#registerLink {
+    animation-delay: 0.5s;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 0%, #a855f7 50%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -2px;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Search Area */
+.search-area {
+    padding: 2rem;
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+#search {
+    width: 100%;
+    max-width: 600px;
+    padding: 1.2rem 2rem;
+    font-size: 1.1rem;
+    font-family: 'Inter', sans-serif;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--card-border);
+    border-radius: 50px;
+    color: var(--text-primary);
+    outline: none;
+    transition: var(--transition);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+#search::placeholder {
+    color: var(--text-secondary);
+}
+
+#search:focus {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.3), 0 4px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Section Title */
+.section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 3rem 2rem 1.5rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Game Grid */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+    animation: fadeIn 0.8s ease-out 0.6s backwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Game Card */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 0;
+    text-align: center;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--primary-gradient);
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 0;
+}
+
+.card:hover::before {
+    opacity: 0.1;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow:
+        0 20px 60px rgba(168, 85, 247, 0.3),
+        0 0 40px rgba(168, 85, 247, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px 20px 0 0;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+}
+
+.card-title {
+    padding: 1.5rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--secondary-gradient);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 2;
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 4px 20px rgba(245, 87, 108, 0.6);
+    }
+}
+
+/* Loading State */
+.loading {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Game Page Specific Styles */
+#gamename {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#gameframe {
+    border: none;
+    border-radius: 15px;
+    margin: 2rem;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    background: #000;
+}
+
+.ads {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    padding: 2rem;
+    margin: 1rem 2rem;
+    border-radius: 15px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .game-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        margin: 2rem 1.5rem 1rem;
+    }
+
+    header {
+        padding: 1rem 1.5rem;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    nav {
+        gap: 1rem;
+    }
+
+    nav a {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .game-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    #search {
+        font-size: 1rem;
+        padding: 1rem 1.5rem;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection Styling */
+::selection {
+    background: var(--neon-purple);
+    color: white;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-gradient);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-gradient);
+}
