@@ -7,7 +7,7 @@ const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
-app.use(express.static("public"));
+app.use(express.static("Public")); // Fixed: Changed from "public" to "Public" to match actual folder name
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
@@ -226,4 +226,12 @@ app.delete("/delete/:index", (req, res) => {
     }
 });
 
-app.listen(3000, () => console.log("Server running at http://localhost:3000"));
+const PORT = process.env.PORT || 3000;
+
+// Only start server if not in Vercel serverless environment
+if (process.env.VERCEL !== '1') {
+    app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
+}
+
+// Export for Vercel serverless functions
+module.exports = app;
