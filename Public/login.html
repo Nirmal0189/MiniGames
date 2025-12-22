@@ -236,21 +236,21 @@
 
         .jet-plane {
             position: absolute;
-            left: -300px;
+            left: -420px;
             top: 50%;
             transform: translateY(-50%);
-            width: 250px;
-            height: 150px;
-            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150"><defs><linearGradient id="jetGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:rgb(102,126,234);stop-opacity:1" /><stop offset="50%" style="stop-color:rgb(168,85,247);stop-opacity:1" /><stop offset="100%" style="stop-color:rgb(236,72,153);stop-opacity:1" /></linearGradient><radialGradient id="engineGlow"><stop offset="0%" style="stop-color:rgb(255,200,100);stop-opacity:1" /><stop offset="100%" style="stop-color:rgb(255,100,50);stop-opacity:0" /></radialGradient></defs><ellipse cx="50" cy="75" rx="80" ry="15" fill="rgba(102,126,234,0.3)" opacity="0.5"/><path d="M 20 75 L 80 60 L 200 65 L 280 75 L 200 85 L 80 90 Z" fill="url(%23jetGrad)" stroke="rgb(168,85,247)" stroke-width="2"/><path d="M 80 60 L 100 30 L 120 65 Z" fill="url(%23jetGrad)" stroke="rgb(168,85,247)" stroke-width="1.5"/><path d="M 80 90 L 100 120 L 120 85 Z" fill="url(%23jetGrad)" stroke="rgb(168,85,247)" stroke-width="1.5"/><path d="M 150 65 L 180 50 L 190 75 L 180 100 L 150 85 Z" fill="url(%23jetGrad)" stroke="rgb(168,85,247)" stroke-width="1.5"/><rect x="200" y="70" width="30" height="10" rx="2" fill="rgba(236,72,153,0.5)" stroke="rgb(236,72,153)" stroke-width="1"/><circle cx="270" cy="75" r="8" fill="rgb(255,255,255)" opacity="0.3"/><ellipse cx="10" cy="75" rx="15" ry="8" fill="url(%23engineGlow)" opacity="0.9"/><ellipse cx="5" cy="75" rx="20" ry="10" fill="url(%23engineGlow)" opacity="0.6"/></svg>');
+            width: 420px;
+            height: 252px;
+            background-image: url('futuristic-aircraft.png');
             background-size: contain;
             background-repeat: no-repeat;
             filter: drop-shadow(0 0 40px rgba(102, 126, 234, 1)) drop-shadow(0 10px 30px rgba(0, 0, 0, 0.8));
-            animation: jetFly 3s ease-in-out forwards;
+            animation: jetFly 5s ease-in-out forwards;
         }
 
         @keyframes jetFly {
             0% {
-                left: -300px;
+                left: -420px;
                 top: 50%;
                 transform: translateY(-50%) scale(1);
             }
@@ -276,19 +276,19 @@
 
         .jet-trail {
             position: absolute;
-            left: -300px;
+            left: -420px;
             top: 50%;
             width: 200px;
             height: 3px;
             background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.8), rgba(168, 85, 247, 0.6), transparent);
             box-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
-            animation: trailFollow 3s ease-in-out forwards;
+            animation: trailFollow 5s ease-in-out forwards;
             transform-origin: left center;
         }
 
         @keyframes trailFollow {
             0% {
-                left: -300px;
+                left: -420px;
                 top: 50%;
                 opacity: 0;
             }
@@ -330,7 +330,7 @@
             text-transform: uppercase;
             letter-spacing: 5px;
             opacity: 0;
-            animation: destinationAppear 3s ease-in-out forwards;
+            animation: destinationAppear 5s ease-in-out forwards;
             text-shadow:
                 0 0 10px rgba(0, 255, 65, 0.8),
                 0 0 20px rgba(0, 255, 65, 0.6),
@@ -376,7 +376,7 @@
             color: rgba(255, 255, 255, 0.9);
             letter-spacing: 3px;
             opacity: 0;
-            animation: subtitleAppear 3s ease-in-out forwards;
+            animation: subtitleAppear 5s ease-in-out forwards;
         }
 
         @keyframes subtitleAppear {
@@ -416,204 +416,367 @@
             display: none;
         }
 
-        /* Crash Animation for Failed Login */
-        .jet-plane-container.crash .jet-plane {
-            animation: jetCrash 2s ease-in forwards;
+        /* Crash Animation for Failed Login - Enhanced Realistic Version */
+
+        /* Screen shake effect during crash */
+        .jet-plane-container.crash {
+            animation: screenShake 0.5s ease-in-out;
+            animation-delay: 1.8s;
         }
 
-        @keyframes jetCrash {
+        @keyframes screenShake {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translate(-10px, 5px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translate(10px, -5px);
+            }
+        }
+
+        .jet-plane-container.crash .jet-plane {
+            animation: jetCrashRealistic 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            filter: drop-shadow(0 0 40px rgba(255, 68, 68, 0.8)) drop-shadow(0 10px 30px rgba(0, 0, 0, 0.8));
+        }
+
+        @keyframes jetCrashRealistic {
             0% {
-                left: -300px;
+                left: -420px;
                 top: 50%;
                 transform: translateY(-50%) rotate(0deg) scale(1);
+                filter: drop-shadow(0 0 40px rgba(102, 126, 234, 1));
             }
 
-            40% {
-                left: 50%;
+            /* Wobbling as it enters */
+            15% {
+                left: 20%;
+                top: 48%;
+                transform: translateY(-50%) rotate(-3deg) scale(1.05);
+                filter: drop-shadow(0 0 40px rgba(255, 150, 0, 0.8));
+            }
+
+            25% {
+                left: 35%;
+                top: 52%;
+                transform: translateY(-50%) rotate(2deg) scale(1.1);
+                filter: drop-shadow(0 0 50px rgba(255, 100, 0, 0.9));
+            }
+
+            /* Losing control */
+            35% {
+                left: 45%;
                 top: 50%;
-                transform: translateY(-50%) rotate(-15deg) scale(1.1);
+                transform: translateY(-50%) rotate(-8deg) scale(1.15);
+                filter: drop-shadow(0 0 60px rgba(255, 68, 68, 1));
             }
 
-            60% {
+            45% {
                 left: 50%;
-                top: 55%;
-                transform: translateY(-50%) rotate(-45deg) scale(1);
+                top: 53%;
+                transform: translateY(-50%) rotate(-20deg) scale(1.1);
+                filter: drop-shadow(0 0 70px rgba(255, 0, 0, 1));
+            }
+
+            /* Spinning downward */
+            55% {
+                left: 52%;
+                top: 58%;
+                transform: translateY(-50%) rotate(-90deg) scale(1.05);
+                filter: drop-shadow(0 0 80px rgba(255, 0, 0, 1));
+            }
+
+            65% {
+                left: 51%;
+                top: 65%;
+                transform: translateY(-50%) rotate(-180deg) scale(1);
+                filter: drop-shadow(0 0 90px rgba(255, 0, 0, 1));
+            }
+
+            75% {
+                left: 50%;
+                top: 72%;
+                transform: translateY(-50%) rotate(-270deg) scale(0.95);
+                filter: drop-shadow(0 0 100px rgba(255, 0, 0, 1));
+            }
+
+            /* Final impact */
+            85% {
+                left: 50%;
+                top: 78%;
+                transform: translateY(-50%) rotate(-340deg) scale(0.9);
+                filter: drop-shadow(0 0 120px rgba(255, 0, 0, 1));
             }
 
             100% {
                 left: 50%;
-                top: 70%;
-                transform: translateY(-50%) rotate(-90deg) scale(0.8);
+                top: 80%;
+                transform: translateY(-50%) rotate(-360deg) scale(0.7);
                 opacity: 0;
+                filter: drop-shadow(0 0 150px rgba(255, 0, 0, 1));
             }
         }
 
+        /* Enhanced smoke trail */
         .jet-plane-container.crash .jet-trail {
-            animation: smokeTrail 2s ease-out forwards;
+            animation: smokeTrailRealistic 3s ease-out forwards;
+            width: 300px;
+            height: 8px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(60, 60, 60, 0.9),
+                    rgba(40, 40, 40, 0.7),
+                    rgba(20, 20, 20, 0.5),
+                    transparent);
+            box-shadow: 0 0 30px rgba(100, 100, 100, 0.8);
+            filter: blur(3px);
         }
 
-        @keyframes smokeTrail {
+        @keyframes smokeTrailRealistic {
             0% {
-                left: -300px;
+                left: -420px;
                 top: 50%;
                 opacity: 0;
-                background: linear-gradient(90deg, transparent, rgba(100, 100, 100, 0.6), rgba(80, 80, 80, 0.4), transparent);
+                transform: scaleY(1);
             }
 
-            40% {
-                left: 50%;
+            15% {
+                left: 20%;
+                top: 48%;
+                opacity: 0.8;
+                transform: scaleY(1.2);
+            }
+
+            35% {
+                left: 45%;
                 top: 50%;
                 opacity: 1;
+                transform: scaleY(1.5);
+            }
+
+            55% {
+                left: 52%;
+                top: 58%;
+                opacity: 0.9;
+                transform: scaleY(2);
+            }
+
+            75% {
+                left: 50%;
+                top: 72%;
+                opacity: 0.6;
+                transform: scaleY(2.5);
             }
 
             100% {
                 left: 50%;
-                top: 70%;
+                top: 80%;
                 opacity: 0;
+                transform: scaleY(3);
             }
         }
 
+        /* Enhanced explosion with fire effect */
         .explosion {
             position: absolute;
             left: 50%;
-            top: 60%;
+            top: 75%;
             transform: translate(-50%, -50%);
-            width: 200px;
-            height: 200px;
+            width: 300px;
+            height: 300px;
             opacity: 0;
-            animation: explode 1s ease-out forwards;
-            animation-delay: 1.2s;
+            background: radial-gradient(circle,
+                    rgba(255, 255, 100, 1) 0%,
+                    rgba(255, 150, 0, 0.9) 15%,
+                    rgba(255, 68, 68, 0.8) 30%,
+                    rgba(200, 0, 0, 0.6) 50%,
+                    rgba(100, 0, 0, 0.3) 70%,
+                    transparent 100%);
+            animation: explodeRealistic 1.5s ease-out forwards;
+            animation-delay: 2.5s;
+            filter: blur(2px);
         }
 
-        @keyframes explode {
+        @keyframes explodeRealistic {
             0% {
                 opacity: 0;
                 transform: translate(-50%, -50%) scale(0);
+                filter: blur(0px) brightness(2);
             }
 
-            20% {
+            10% {
                 opacity: 1;
-                transform: translate(-50%, -50%) scale(1.5);
+                transform: translate(-50%, -50%) scale(0.5);
+                filter: blur(1px) brightness(3);
             }
 
-            50% {
-                opacity: 0.8;
-                transform: translate(-50%, -50%) scale(2);
+            25% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+                filter: blur(2px) brightness(2.5);
+            }
+
+            40% {
+                opacity: 0.9;
+                transform: translate(-50%, -50%) scale(1.8);
+                filter: blur(3px) brightness(2);
+            }
+
+            60% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(2.5);
+                filter: blur(5px) brightness(1.5);
+            }
+
+            80% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(3.2);
+                filter: blur(8px) brightness(1);
             }
 
             100% {
                 opacity: 0;
-                transform: translate(-50%, -50%) scale(3);
+                transform: translate(-50%, -50%) scale(4);
+                filter: blur(10px) brightness(0.5);
             }
         }
 
+        /* Enhanced debris particles with varying sizes */
         .explosion-particle {
             position: absolute;
-            width: 10px;
-            height: 10px;
-            background: radial-gradient(circle, #ff4444, #ff8800, transparent);
             border-radius: 50%;
-            box-shadow: 0 0 20px rgba(255, 68, 68, 0.8);
+            box-shadow: 0 0 30px rgba(255, 100, 0, 1);
         }
 
         .explosion-particle:nth-child(1) {
-            animation: particle1 1s ease-out forwards;
-            animation-delay: 1.2s;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, #ffff00, #ff6600, #ff0000, transparent);
+            animation: debrisParticle1 1.8s ease-out forwards;
+            animation-delay: 2.5s;
         }
 
         .explosion-particle:nth-child(2) {
-            animation: particle2 1s ease-out forwards;
-            animation-delay: 1.2s;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #ff8800, #ff4444, #cc0000, transparent);
+            animation: debrisParticle2 1.8s ease-out forwards;
+            animation-delay: 2.5s;
         }
 
         .explosion-particle:nth-child(3) {
-            animation: particle3 1s ease-out forwards;
-            animation-delay: 1.2s;
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(circle, #ffaa00, #ff5500, #dd0000, transparent);
+            animation: debrisParticle3 1.8s ease-out forwards;
+            animation-delay: 2.5s;
         }
 
         .explosion-particle:nth-child(4) {
-            animation: particle4 1s ease-out forwards;
-            animation-delay: 1.2s;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #ff9900, #ff3333, #bb0000, transparent);
+            animation: debrisParticle4 1.8s ease-out forwards;
+            animation-delay: 2.5s;
         }
 
         .explosion-particle:nth-child(5) {
-            animation: particle5 1s ease-out forwards;
-            animation-delay: 1.2s;
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle, #ffcc00, #ff7700, #ee0000, transparent);
+            animation: debrisParticle5 1.8s ease-out forwards;
+            animation-delay: 2.5s;
         }
 
         .explosion-particle:nth-child(6) {
-            animation: particle6 1s ease-out forwards;
-            animation-delay: 1.2s;
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle, #ffdd00, #ff6600, #ff0000, transparent);
+            animation: debrisParticle6 1.8s ease-out forwards;
+            animation-delay: 2.5s;
         }
 
-        @keyframes particle1 {
+        /* Realistic debris trajectories with gravity */
+        @keyframes debrisParticle1 {
             0% {
-                transform: translate(0, 0) scale(1);
+                transform: translate(0, 0) scale(1) rotate(0deg);
                 opacity: 1;
             }
 
             100% {
-                transform: translate(-80px, -80px) scale(0);
+                transform: translate(-150px, -120px) scale(0.2) rotate(-360deg);
                 opacity: 0;
             }
         }
 
-        @keyframes particle2 {
+        @keyframes debrisParticle2 {
             0% {
-                transform: translate(0, 0) scale(1);
+                transform: translate(0, 0) scale(1) rotate(0deg);
                 opacity: 1;
             }
 
             100% {
-                transform: translate(80px, -80px) scale(0);
+                transform: translate(180px, -80px) scale(0.2) rotate(420deg);
                 opacity: 0;
             }
         }
 
-        @keyframes particle3 {
+        @keyframes debrisParticle3 {
             0% {
-                transform: translate(0, 0) scale(1);
+                transform: translate(0, 0) scale(1) rotate(0deg);
                 opacity: 1;
             }
 
             100% {
-                transform: translate(-80px, 80px) scale(0);
+                transform: translate(-120px, 140px) scale(0.2) rotate(-480deg);
                 opacity: 0;
             }
         }
 
-        @keyframes particle4 {
+        @keyframes debrisParticle4 {
             0% {
-                transform: translate(0, 0) scale(1);
+                transform: translate(0, 0) scale(1) rotate(0deg);
                 opacity: 1;
             }
 
             100% {
-                transform: translate(80px, 80px) scale(0);
+                transform: translate(160px, 120px) scale(0.2) rotate(540deg);
                 opacity: 0;
             }
         }
 
-        @keyframes particle5 {
+        @keyframes debrisParticle5 {
             0% {
-                transform: translate(0, 0) scale(1);
+                transform: translate(0, 0) scale(1) rotate(0deg);
                 opacity: 1;
             }
 
             100% {
-                transform: translate(0, -100px) scale(0);
+                transform: translate(-50px, -180px) scale(0.2) rotate(-600deg);
                 opacity: 0;
             }
         }
 
-        @keyframes particle6 {
+        @keyframes debrisParticle6 {
             0% {
-                transform: translate(0, 0) scale(1);
+                transform: translate(0, 0) scale(1) rotate(0deg);
                 opacity: 1;
             }
 
             100% {
-                transform: translate(0, 100px) scale(0);
+                transform: translate(100px, 160px) scale(0.2) rotate(720deg);
                 opacity: 0;
             }
         }
@@ -963,6 +1126,7 @@
             box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
         }
 
+
         /* Responsive */
         @media (max-width: 768px) {
             .character-container {
@@ -982,6 +1146,51 @@
             .login-header h1 {
                 font-size: 2rem;
             }
+        }
+
+        /* ========== CURSOR TRAIL PARTICLES ========== */
+
+        .cursor-particle {
+            position: fixed;
+            pointer-events: none;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 1) 0%, rgba(168, 85, 247, 0.8) 50%, transparent 100%);
+            box-shadow:
+                0 0 10px rgba(102, 126, 234, 0.8),
+                0 0 20px rgba(168, 85, 247, 0.6);
+            z-index: 9998;
+            animation: particleFade 1s ease-out forwards;
+        }
+
+        @keyframes particleFade {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+        }
+
+        /* Particle variations for visual interest */
+        .cursor-particle.variant-1 {
+            background: radial-gradient(circle, rgba(168, 85, 247, 1) 0%, rgba(236, 72, 153, 0.8) 50%, transparent 100%);
+            box-shadow:
+                0 0 10px rgba(168, 85, 247, 0.8),
+                0 0 20px rgba(236, 72, 153, 0.6);
+        }
+
+        .cursor-particle.variant-2 {
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 1) 0%, rgba(102, 126, 234, 0.6) 50%, transparent 100%);
+            box-shadow:
+                0 0 8px rgba(102, 126, 234, 0.9),
+                0 0 15px rgba(102, 126, 234, 0.5);
         }
     </style>
 </head>
@@ -1082,6 +1291,72 @@
         }
         createParticles();
 
+        // ========== CURSOR TRAIL PARTICLE SYSTEM ==========
+
+        let particles = [];
+        let particlePool = [];
+        const MAX_PARTICLES = 50;
+        let lastParticleTime = 0;
+        const PARTICLE_INTERVAL = 30; // milliseconds between particles
+
+        // Create particle pool for performance
+        function createParticlePool() {
+            for (let i = 0; i < MAX_PARTICLES; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'cursor-particle';
+                particle.style.display = 'none';
+                document.body.appendChild(particle);
+                particlePool.push(particle);
+            }
+        }
+
+        // Get particle from pool
+        function getParticle() {
+            return particlePool.find(p => p.style.display === 'none');
+        }
+
+        // Create particle at cursor position
+        function createCursorParticle(x, y) {
+            const particle = getParticle();
+            if (!particle) return;
+
+            // Random variant for visual variety
+            const variant = Math.floor(Math.random() * 3);
+            particle.className = 'cursor-particle';
+            if (variant === 1) particle.classList.add('variant-1');
+            if (variant === 2) particle.classList.add('variant-2');
+
+            // Position particle at cursor
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.display = 'block';
+
+            // Add slight random offset for natural look
+            const offsetX = (Math.random() - 0.5) * 10;
+            const offsetY = (Math.random() - 0.5) * 10;
+            particle.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+
+            // Remove particle after animation
+            setTimeout(() => {
+                particle.style.display = 'none';
+                particle.style.transform = '';
+            }, 1000);
+        }
+
+        // Track mouse movement
+        document.addEventListener('mousemove', (e) => {
+            const currentTime = Date.now();
+
+            // Throttle particle creation for performance
+            if (currentTime - lastParticleTime > PARTICLE_INTERVAL) {
+                createCursorParticle(e.clientX, e.clientY);
+                lastParticleTime = currentTime;
+            }
+        });
+
+        // Initialize particle pool
+        createParticlePool();
+
         function togglePassword() {
             const passwordInput = document.getElementById('password');
             const toggleBtn = document.querySelector('.toggle-password');
@@ -1149,7 +1424,7 @@
                     // Navigate to dashboard after animation completes
                     setTimeout(() => {
                         window.location.href = 'dashboard.html';
-                    }, 3000); // 3 seconds for animation to complete
+                    }, 5000); // 5 seconds for animation to complete
                 } else {
                     // Trigger crash animation on login failure
                     const jetContainer = document.getElementById('jetPlaneContainer');
@@ -1159,7 +1434,7 @@
                         // Remove crash class after animation completes
                         setTimeout(() => {
                             jetContainer.classList.remove('active', 'crash');
-                        }, 3000);
+                        }, 4500);
                     }
 
                     // Show small error message at bottom of form
@@ -1182,7 +1457,7 @@
 
                     setTimeout(() => {
                         jetContainer.classList.remove('active', 'crash');
-                    }, 3000);
+                    }, 4500);
                 }
 
                 // Show small error message at bottom of form

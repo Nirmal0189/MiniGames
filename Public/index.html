@@ -48,6 +48,246 @@
 
     <div id="loading" class="loading">Loading games...</div>
 
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="logout-modal">
+        <div class="logout-modal-overlay" onclick="hideLogoutModal()"></div>
+        <div class="logout-modal-card">
+            <div class="logout-modal-icon">🚪</div>
+            <h2 class="logout-modal-title">Confirm Logout</h2>
+            <p class="logout-modal-message">Are you sure you want to logout?</p>
+            <div class="logout-modal-buttons">
+                <button class="logout-btn logout-btn-cancel" onclick="hideLogoutModal()">
+                    <span>❌ Cancel</span>
+                </button>
+                <button class="logout-btn logout-btn-confirm" onclick="confirmLogout()">
+                    <span>✅ OK</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Logout Modal Styles */
+        .logout-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .logout-modal.active {
+            opacity: 1;
+        }
+
+        .logout-modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .logout-modal-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 25px;
+            padding: 40px 35px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                0 0 100px rgba(102, 126, 234, 0.3),
+                inset 0 0 50px rgba(102, 126, 234, 0.05);
+            animation: modalSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: center;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .logout-modal-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: iconBounce 0.6s ease-out;
+            filter: drop-shadow(0 5px 15px rgba(102, 126, 234, 0.3));
+        }
+
+        @keyframes iconBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-10px) scale(1.1);
+            }
+        }
+
+        .logout-modal-title {
+            color: #333;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 0 0 15px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logout-modal-message {
+            color: #666;
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 0 0 30px 0;
+            line-height: 1.6;
+        }
+
+        .logout-modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .logout-btn {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .logout-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .logout-btn:hover::before {
+            left: 100%;
+        }
+
+        .logout-btn-cancel {
+            background: linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%);
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logout-btn-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #f5f5f5 0%, #d0d0d0 100%);
+        }
+
+        .logout-btn-cancel:active {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logout-btn-confirm {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow:
+                0 5px 15px rgba(102, 126, 234, 0.4),
+                0 0 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .logout-btn-confirm:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 8px 20px rgba(102, 126, 234, 0.5),
+                0 0 40px rgba(102, 126, 234, 0.3);
+            background: linear-gradient(135deg, #7a8ef5 0%, #8a5bb5 100%);
+        }
+
+        .logout-btn-confirm:active {
+            transform: translateY(-1px);
+            box-shadow:
+                0 3px 10px rgba(102, 126, 234, 0.4),
+                0 0 20px rgba(102, 126, 234, 0.2);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .logout-modal-card {
+                padding: 30px 25px;
+            }
+
+            .logout-modal-title {
+                font-size: 1.5rem;
+            }
+
+            .logout-modal-message {
+                font-size: 1rem;
+            }
+
+            .logout-modal-buttons {
+                flex-direction: column;
+            }
+
+            .logout-btn {
+                width: 100%;
+            }
+        }
+    </style>
+
     <script>
         // Check authentication state and update navigation
         function updateNavigation() {
@@ -85,17 +325,62 @@
             }
         }
 
+        // Logout Modal Functions
+        function showLogoutModal() {
+            const modal = document.getElementById('logoutModal');
+            if (modal) {
+                modal.style.display = 'flex';
+                // Trigger animation
+                setTimeout(() => {
+                    modal.classList.add('active');
+                }, 10);
+            }
+        }
+
+        function hideLogoutModal() {
+            const modal = document.getElementById('logoutModal');
+            if (modal) {
+                modal.classList.remove('active');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        function confirmLogout() {
+            hideLogoutModal();
+            fetch('/api/auth/logout', { method: 'POST' })
+                .then(() => {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    updateNavigation();
+
+                    // Show success message
+                    const successMsg = document.createElement('div');
+                    successMsg.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                        color: white;
+                        padding: 15px 25px;
+                        border-radius: 10px;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                        z-index: 10000;
+                        animation: slideInRight 0.3s ease-out;
+                    `;
+                    successMsg.textContent = '✅ Logged out successfully!';
+                    document.body.appendChild(successMsg);
+
+                    setTimeout(() => {
+                        successMsg.remove();
+                    }, 3000);
+                });
+        }
+
         function logout(event) {
             event.preventDefault();
-            if (confirm('Are you sure you want to logout?')) {
-                fetch('/api/auth/logout', { method: 'POST' })
-                    .then(() => {
-                        localStorage.removeItem('token');
-                        localStorage.removeItem('user');
-                        updateNavigation();
-                        alert('Logged out successfully!');
-                    });
-            }
+            showLogoutModal();
         }
 
         // Update navigation on page load
