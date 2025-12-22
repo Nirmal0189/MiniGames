@@ -4,6 +4,10 @@
         {
             "src": "server.js",
             "use": "@vercel/node"
+        },
+        {
+            "src": "Public/**",
+            "use": "@vercel/static"
         }
     ],
     "routes": [
@@ -32,14 +36,16 @@
             "dest": "/server.js"
         },
         {
+            "src": "/",
+            "dest": "/Public/index.html"
+        },
+        {
+            "src": "/(.*\\.(html|css|js|json|png|jpg|jpeg|gif|svg|ico|webp|woff|woff2|ttf|eot))",
+            "dest": "/Public/$1"
+        },
+        {
             "src": "/(.*)",
             "dest": "/Public/$1"
-        }
-    ],
-    "rewrites": [
-        {
-            "source": "/(.*)",
-            "destination": "/Public/$1"
         }
     ]
 }
